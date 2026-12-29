@@ -61,7 +61,7 @@ if(q('.sheet')){
  if(unit){
    function selectHash(){go(location.hash==='#third'?1:0,false)}
    window.addEventListener('hashchange',selectHash);selectHash();
- }else go(active,false);
+ }else if(location.hash==='#observe'){go(1,false);history.replaceState(null,'',location.pathname+location.search)}else go(active,false);
  count();
  fields.forEach(f=>f.oninput=()=>{save();count()});
  all('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
