@@ -196,3 +196,6 @@ h1,.plate h2,.view h3{text-wrap:balance}
  #unit p:last-child a:last-child{display:inline-block}
  .guide .flow>div{grid-template-columns:18mm 1fr 1.25fr 23mm}
 }
+.lessonlinks{display:flex;justify-content:space-between;gap:8px;align-items:center;padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.lessonlinks a{font-size:14px;font-weight:bold;text-decoration:none}
+.lessonlinks a:hover{text-decoration:underline}

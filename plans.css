@@ -1,0 +1,137 @@
+.screenbar{margin:20px auto 0;max-width:1010px;width:94%;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between;font-size:14px}
+.screenbar nav{display:flex;gap:12px 20px;flex-wrap:wrap}
+.screenbar button{background:var(--ink);color:#fff}
+.screenbar p{flex-basis:100%;font-size:14px;color:var(--dull)}
+.office{background:#eaece9}
+.office header{background:var(--paper)}
+.leaf{background:#fff;color:#19282e;margin:24px auto 36px;padding:4% 5%;width:94%;max-width:1010px;box-shadow:0 3px 16px #152c3210;line-height:1.8;scroll-margin-top:20px;font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif}
+.office .folio,.office table,.office h2,.office h3,.office .pair b,.office .ref,.office .record,.office .big b,.office .legend{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+.office .folio{display:flex;justify-content:space-between;color:#475c60;font-size:14px;padding-bottom:8px;border-bottom:1.5px solid #1f393f;margin-bottom:18px;gap:8px}
+.office h1{text-align:center;font-size:clamp(24px,2.55vw,33px);margin:18px 0 24px;line-height:1.4}
+.record{display:grid;grid-template-columns:1fr 1fr;gap:9px 20px;font-size:15px}
+.record label{display:flex;align-items:center;gap:10px}
+.record label:last-child{grid-column:1/-1}
+.record span{font-weight:bold;width:5.2em;flex:none}
+.record input{min-width:0;width:100%;padding:6px 10px;font-size:16px;background:#fbfcfb;border:1px solid #c2c9c7;border-bottom:1px solid #798986;border-radius:0}
+.record .stamp{display:none}
+.office h2{font-size:21px;display:flex;align-items:baseline;gap:12px;margin:30px 0 10px}
+.office h2 i{font-style:normal;font-size:19px;min-width:1.4em;color:#215451;text-align:center;font-variant-numeric:tabular-nums;border-bottom:2px solid #215451}
+.office h3{font-size:17px;margin:22px 0 12px}
+.office .unit b{font-size:19px}
+.office .pair{display:grid;grid-template-columns:20% 1fr;gap:18px;align-items:baseline;margin:12px 0}
+.office .pair b{font-size:.92em;color:#1f4442}
+.office .ref,.office .legend{font-size:14px;margin:13px 0;color:#364749}
+.office table{width:100%;table-layout:fixed;border-collapse:collapse;line-height:1.65;font-size:15px;margin:12px 0 20px;line-break:strict}
+.office th,.office td{border:1px solid #728082;vertical-align:top;text-align:left;padding:11px}
+.office thead th{background:#e5ecea;text-align:center;vertical-align:middle}
+.office table small{font-size:.95em;display:block;margin-top:6px;color:#344941}
+.office tbody th{background:#f6f8f7}
+.office .blackboard tbody th{font-weight:400;background:none}
+.office .calendar tr>*:nth-child(n+3):nth-child(-n+5){text-align:center;vertical-align:middle;padding:6px 0}
+.office .schedule th small{font-size:.9em;font-weight:500}
+.office .schedule small{margin-top:4px}
+.office .big{padding:13px 15px;border:1.5px solid #435655;margin:12px 0;line-height:1.6}
+.office .practice,.office .sources{width:90%;max-width:940px;margin:2em auto}
+.office .practice li{margin-bottom:12px}
+.office .practice ul,.office .practice ol{padding-left:20px}
+.office .practice li p{font-size:15px}
+.flight{margin-bottom:15px;display:flex;gap:8px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px;color:var(--dull)}
+.flight a{font-weight:bold}
+.bridge{margin:16px 0;border-left:3px solid var(--green);padding:8px 14px;background:var(--light);font-size:15px}
+.bridge a{display:inline-block}
+.booklet{margin:14px 0 22px;border:1px solid var(--line);background:#fff;padding:12px 20px}.booklet h3{margin:4px 0 10px}
+.pathways .side h2{margin-bottom:15px}
+.pathways .lead{font-family:inherit;font-size:17px}
+.pathways .phase{gap:4%}
+.sheet .row label:only-child{flex-basis:100%}
+@media screen and (max-width:800px){
+ .leaf{padding:5%}
+ .office .pair,.office .record{display:block}
+ .record label{margin-bottom:8px}
+ .office .pair b{display:block;margin:15px 0 5px}
+ .office .folio{font-size:12px}
+ .office h2{font-size:19px}
+ .office table,.office tr,.office th,.office td,.office tbody{display:block;width:100%}
+ .office thead,.office colgroup{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .office tr{margin:15px 0;border:1px solid #9eacab}
+ .office table tbody th,.office .blackboard tbody th{border:none;background:#e9efec;padding:10px 12px}
+ .office td,.office .calendar tr td{border:none;border-top:1px solid #c3cbc9;padding:10px 12px}
+ .office td:before,.office .blackboard tbody th:before{content:attr(data-th);display:block;color:#315952;font-size:13px;font-weight:bold}
+ .office .calendar tr>*:nth-child(n+3):nth-child(-n+5){display:inline-block;width:33.33%;padding:10px;text-align:center}
+ .office .schedule th small{display:inline-block;margin-left:1em;font-size:14px}
+}
+@page{size:A4;margin:0}
+@media print{
+ .office,.office .leaf{background:white;color:#111;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .office .screenbar,.office .practice,.office .sources,.flight,.office .stamp:before{display:none!important}
+ .office .leaf{width:210mm;height:auto;min-height:0;max-width:none;padding:13mm 15mm 12mm;margin:0;box-shadow:none;break-before:page;line-height:1.58;font-size:10.5pt}
+ .office .leaf:first-of-type{break-before:auto}
+ .office .folio{font-size:9pt;color:#333;margin:0 0 4mm;padding:0 0 1.3mm}
+ .office h1{font-size:17pt;margin:3mm 0 5mm}
+ .record{gap:2mm 8mm;font-size:10pt}
+ .record input{display:none}
+ .record b.stamp{display:block;flex:1;border-bottom:1px solid #687270;min-height:6mm;font-weight:400;white-space:pre-wrap;overflow-wrap:anywhere}
+ .record span{width:5.2em}
+ .office h2{font-size:12.5pt;gap:2mm;margin:4mm 0 1.4mm}
+ .office .folio+h2{margin-top:0}
+ .office h2 i{font-size:12pt;border-width:1px;color:inherit}
+ .office .unit b{font-size:11pt}
+ .office .pair{margin:1.5mm 0;gap:3mm;grid-template-columns:19% 1fr}
+ .office .pair b{font-size:10pt;color:inherit}
+ .office h3{font-size:11pt;margin:3mm 0 1.4mm}
+ .office .ref,.office .legend{font-size:9pt;color:#252525;margin:2.5mm 0;line-height:1.5}
+ .office .ref a{color:inherit;text-decoration:none}
+ .office .big{margin:2.5mm 0;padding:2mm 3mm}
+ .office table{line-height:1.52;font-size:10pt;margin:2mm 0 3mm}
+ .office th,.office td{padding:2.2mm;border-color:#60696b}
+ .office table small{font-size:9pt;color:#343434}
+ .office .calendar tr>*:nth-child(n+3):nth-child(-n+5){padding:1mm 0}
+ .office tr{break-inside:avoid}
+ .office .schedule th small{font-size:8.8pt;white-space:nowrap}
+ .office .schedule td{padding:2mm}
+ .office #part4 table{font-size:9.8pt}
+ .office #part4 .pair{grid-template-columns:15% 1fr}
+ .office .leaf p{orphans:2;widows:2}
+ .sheet .bridge{display:none}
+ .sheet .side,.sheet details{display:none!important}
+ .sheet main{padding:0}
+ .sheet .phase,.sheet .phase[hidden]{break-before:auto}
+ .sheet .phase[aria-label="史料と対話"],.pathways .phase[aria-label="第３時"]{break-before:page}
+ .pathways .side{display:block!important}
+ .pathways .booklet{padding:7px 12px;margin:10px 0}.pathways h2{font-size:12pt}
+ .pathways .phase{padding:0}.pathways .write{margin-top:12px}
+ .sheet .phase[aria-label="史料と対話"] .field{break-inside:avoid}
+}
+@media print{ @page ordinary{size:A4;margin:15mm} .sheet{page:ordinary} @page plan{size:A4;margin:0} .office{page:plan} }
+
+
+@media print{
+ .office .leaf:not(#part1){line-height:1.47;font-size:10.2pt}
+ .office .leaf:not(#part1) .pair{margin:1.2mm 0}
+ .office .leaf table{font-size:9.8pt;line-height:1.45}
+ .office .leaf th,.office .leaf td{padding:1.8mm 2mm}
+ .office .leaf .schedule td{padding:1.55mm 1.7mm}
+ .office .leaf .schedule small{margin-top:.8mm}
+ .office .leaf .schedule{line-height:1.42}
+ .office .leaf h3{margin-top:2.6mm}
+ .office .leaf#part1{line-height:1.66}
+ .office .leaf#part1 h2{margin-top:5mm}
+}
+
+
+.office h1 span,.screenbar a{display:inline-block}
+.office .pair b{word-break:keep-all;overflow-wrap:anywhere}
+@media screen and (max-width:800px){
+ .office thead{white-space:nowrap}
+ .office thead tr,.office thead th{width:auto!important;border:0!important;margin:0!important;padding:0!important;overflow:hidden}
+ .office h1{font-size:clamp(18px,5.6vw,24px)}
+}
+@media print{
+ .pathways .phase:last-of-type .side .booklet h3:last-of-type{display:block!important}
+ .office .leaf#part1 .pair b{font-size:9.6pt}
+}
+
+
+#revisit{border-left:3px solid var(--green);padding:12px 14px;margin-top:18px;font-size:15px;background:var(--light)}
+#revisit p{margin-top:8px;white-space:pre-wrap}
+@media print{#revisit{display:none}.office .leaf#part4{line-height:1.42}.office #part4 table{margin-bottom:2mm}}

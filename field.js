@@ -9,7 +9,7 @@ function sourceLink(){
 window.addEventListener('hashchange',sourceLink);
 sourceLink();
 if(q('.sheet')){
- const fields=all('textarea'),steps=all('.phase'),nav=all('.phases button');
+ const unit=!!q('.pathways');const fields=all('textarea'),steps=all('.phase'),nav=all('.phases button');
  const storeKey='worksheet/v1/'+location.pathname.replace(/index\.html$/,'');
  let active=0, memory=true, timer=0;
  function noStorage(){memory=false;q('#memory').textContent=' この端末では再読み込みすると記入が消えます。'}
@@ -25,9 +25,20 @@ if(q('.sheet')){
  function count(){
   const len=Array.from(q('#essay').value.replace(/\n/g,'')).length;
   q('output').textContent=len+' 字';
-  q('output').classList.toggle('inRange',len>=120&&len<=160)
+  q('output').classList.toggle('inRange',unit?len>=100&&len<=140:len>=120&&len<=160)
  }
- function notes(){
+ function revisit(){
+  const b=q('#revisit'),d=q('div',b);d.replaceChildren();
+  let old={};
+  try{old=JSON.parse(sessionStorage.getItem(storeKey.replace(/unit\.html$/,''))||'{}')}catch{}
+  const entries=[['第１時の仮説',q('#hypo').value],['第２時の展示文',old.essay],['次に調べたいこと',old.exit]];
+  for(const [label,value] of entries){
+   if(!value?.trim())continue;
+   const line=document.createElement('p');line.textContent=label+'　'+value;d.append(line)
+  }
+  b.hidden=!d.childElementCount
+ }
+ function notes(){if(unit)return;
   const n=q('#notes');n.replaceChildren();
   for(const f of fields.slice(0,-2)){
    if(!f.value.trim())continue;
@@ -38,14 +49,20 @@ if(q('.sheet')){
  }
  function go(i,move=true){
   active=i;
+  if(unit&&move)history.replaceState(null,'',i?'#third':'#first');
   steps.forEach((p,j)=>{p.hidden=i!==j;nav[j].setAttribute('aria-pressed',String(j===i))});
-  if(i===3)notes();
+  if(i===3&&!unit)notes();
+  if(i===1&&unit)revisit();
   if(move){
    save();nav[i].focus({preventScroll:true});
    q('.phases').scrollIntoView({block:'start'});
   }
  }
- go(active,false);count();
+ if(unit){
+   function selectHash(){go(location.hash==='#third'?1:0,false)}
+   window.addEventListener('hashchange',selectHash);selectHash();
+ }else go(active,false);
+ count();
  fields.forEach(f=>f.oninput=()=>{save();count()});
  all('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
  for(const panel of all('.viewer')){
@@ -94,7 +111,7 @@ if(q('.sheet')){
   status('この教材の記入を消しました。')
  };
  all('[data-save]').forEach(b=>b.onclick=()=>{
-  const content=[document.title,q('h1').textContent,'点検する文　'+q('.claim').textContent,
+  const content=[document.title,q('h1').textContent,(unit?'単元の問い　':'点検する文　')+q('.claim').textContent,
    ...fields.map(f=>'■ '+f.dataset.title+'\n'+(f.value||'（未記入）'))].join('\n\n');
   const url=URL.createObjectURL(new Blob(['\uFEFF',content],{type:'text/plain;charset=utf-8'}));
   const link=document.createElement('a');link.href=url;link.download=document.title.split('｜')[0]+'　記入内容.txt';
@@ -107,4 +124,12 @@ if(q('.sheet')){
   }
  });
  window.addEventListener('afterprint',()=>all('.paper').forEach(p=>p.remove()));
+}
+
+if(q('.office')){
+ function showData(){
+  all('.record input').forEach(x=>x.nextElementSibling.textContent=x.value);
+ }
+ all('.record input').forEach(el=>el.oninput=showData);
+ window.addEventListener('beforeprint',showData);
 }
